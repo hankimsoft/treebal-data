@@ -48,16 +48,19 @@ import time
 import requests
 
 KEY = os.environ["DATA_GO_KR_KEY"]
-BASE = "https://apis.data.go.kr/1160100/service"
+# ⚠️ **2026-12-08에 옛 주소(`1160100/service/…`, `_V2` 없음)가 막혔다** — HTTP 400에
+# `NO_OPENAPI_SERVICE_ERROR`(없거나 폐기됨)가 온다. 새 주소는 `/service`가 빠지고
+# **서비스와 기능 이름 양쪽에** `_V2`가 붙는다. 한쪽만 붙이면 똑같이 400이다.
+BASE = "https://apis.data.go.kr/1160100"
 
 # 주식과 나머지는 **서비스가 갈린다.** 포털에서 각각 따로 활용신청해야 그 키로 불린다.
 # 아직 신청 안 한 게 있으면 그 줄만 지우면 된다 — 주식만으로도 목록은 선다.
 SERVICES = [
-    ("주식", "GetStockSecuritiesInfoService/getStockPriceInfo"),
-    ("ETF", "GetSecuritiesProductInfoService/getETFPriceInfo"),
-    ("ETN", "GetSecuritiesProductInfoService/getETNPriceInfo"),
+    ("주식", "GetStockSecuritiesInfoService_V2/getStockPriceInfo_V2"),
+    ("ETF", "GetSecuritiesProductInfoService_V2/getETFPriceInfo_V2"),
+    ("ETN", "GetSecuritiesProductInfoService_V2/getETNPriceInfo_V2"),
     # KRX 금시장 — `금 99.99_1Kg`(04020000)·미니금. **종가가 원/g**이다.
-    ("금", "GetGeneralProductInfoService/getGoldPriceInfo"),
+    ("금", "GetGeneralProductInfoService_V2/getGoldPriceInfo_V2"),
 ]
 
 # ⚠️ **ELW(`getETFPriceInfo`와 같은 서비스의 `getELWPriceInfo`)는 일부러 뺐다.**
